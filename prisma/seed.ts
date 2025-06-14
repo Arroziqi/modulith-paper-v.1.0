@@ -18,6 +18,7 @@ async function main() {
     data: {
       username: 'superadmin',
       email: 'superadmin@example.com',
+      token: '79a84b90-d3d1-4469-9527-91bf6457b10a',
       password: password,
       createdAt: now,
       updatedAt: now,
