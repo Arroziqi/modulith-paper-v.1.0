@@ -70,7 +70,7 @@ model Student {
 model Teacher {
   id            Int       @id @default(autoincrement())
   fullName      String
-  nip           String    @unique
+  nip           String
   accountNumber String?   @map("account_number")
   accountName   String?   @map("account_name")
   bankName      String?   @map("bank_name")

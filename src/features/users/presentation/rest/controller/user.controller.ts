@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  ConflictException,
   Delete,
   Get,
   Param,
@@ -10,7 +11,6 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { BASE_PATH } from '../../../../../common/constants/cons';
-import { CreateUserUsecase } from '../../../application/usecase/user/createUser.usecase';
 import { GetAllUserUsecase } from '../../../application/usecase/user/getAllUser.usecase';
 import { UpdateUserUsecase } from '../../../application/usecase/user/updateUser.usecase';
 import { DeleteUserUsecase } from 'src/features/users/application/usecase/user/deleteUser.usecase';
@@ -23,12 +23,13 @@ import { UserInterceptor } from '../interceptor/user.interceptor';
 import { User } from '../../../../../common/decorators/user.decorator';
 import { UserEntity } from '../../../domain/entities/user.entity';
 import { TokenInterceptor } from '../interceptor/token.interceptor';
+import { UserService } from '../../../application/service/user.service';
 
 @Controller(`${BASE_PATH}/user`)
 @UseInterceptors(UserInterceptor, TokenInterceptor)
 export class UserController {
   constructor(
-    private readonly createUserUseCase: CreateUserUsecase,
+    private readonly userService: UserService,
     private readonly getAllUserUseCase: GetAllUserUsecase,
     private readonly getUserUseCase: GetUserUsecase,
     private readonly updateUserUseCase: UpdateUserUsecase,
@@ -36,8 +37,13 @@ export class UserController {
   ) {}
 
   @Post('/create')
-  create(@Body(CreateUserPipe) req: CreateUserDto, @User() user: UserEntity) {
-    return this.createUserUseCase.execute({ ...req, createdBy: user.id });
+  async create(@Body(CreateUserPipe) req: CreateUserDto, @User() user: UserEntity) {
+    const isDuplicate = await this.userService.checkDuplicateUsername(req.username);
+    if (isDuplicate) {
+      throw new ConflictException('Username already exists');
+    }
+    const hashedPassword = await this.userService.hashPassword(req.password);
+    return this.userService.create({ ...req, password: hashedPassword, createdBy: user.id });
   }
 
   @Get('/getAll')
