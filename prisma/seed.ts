@@ -13,6 +13,34 @@ async function main() {
   const now = new Date();
   const password = await hashPassword('password123');
 
+  // Clean existing data for idempotent seeding
+  await prisma.$transaction([
+    prisma.transaction.deleteMany(),
+    prisma.attendance.deleteMany(),
+    prisma.score.deleteMany(),
+    prisma.bill.deleteMany(),
+    prisma.task.deleteMany(),
+    prisma.component.deleteMany(),
+    prisma.schedule.deleteMany(),
+    prisma.module.deleteMany(),
+    prisma.student.deleteMany(),
+    prisma.enrollment.deleteMany(),
+    prisma.class.deleteMany(),
+    prisma.batch.deleteMany(),
+    prisma.classPrice.deleteMany(),
+    prisma.teacher.deleteMany(),
+    prisma.admin.deleteMany(),
+    prisma.day.deleteMany(),
+    prisma.time.deleteMany(),
+    prisma.studentStatus.deleteMany(),
+    prisma.level.deleteMany(),
+    prisma.bankAccount.deleteMany(),
+    prisma.transactionType.deleteMany(),
+    prisma.transactionStatus.deleteMany(),
+    prisma.user.deleteMany(),
+  ]);
+  await prisma.$executeRawUnsafe("TRUNCATE TABLE \"user\", \"admin\", \"teacher\", \"level\", \"time\", \"day\", \"bank_account\", \"transaction_type\", \"student_status\", \"transaction_status\", \"class_price\", \"batch\", \"class\", \"schedule\", \"module\", \"component\", \"task\", \"score\", \"attendance\", \"bill\", \"transaction\", \"enrollment\", \"student\" RESTART IDENTITY CASCADE");
+
   // Users
   const superAdmin = await prisma.user.create({
     data: {
