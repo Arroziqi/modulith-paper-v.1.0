@@ -1,6 +1,6 @@
 {
   "entryFilePath": "main.ts",
-  "alias": false,
+  "alias": {},
   "resolveExtensions": [
     ".js",
     ".jsx",
