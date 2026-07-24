@@ -2,5 +2,5 @@ projectKey=modulith_paper_rev_1
 serverUrl=http://localhost:9000
 serverVersion=25.4.0.105899
 dashboardUrl=http://localhost:9000/dashboard?id=modulith_paper_rev_1
-ceTaskId=ebc18d87-dde9-4179-8cfa-519892196e70
-ceTaskUrl=http://localhost:9000/api/ce/task?id=ebc18d87-dde9-4179-8cfa-519892196e70
+ceTaskId=45823409-7a15-4c59-87ba-8502fdb8eb96
+ceTaskUrl=http://localhost:9000/api/ce/task?id=45823409-7a15-4c59-87ba-8502fdb8eb96

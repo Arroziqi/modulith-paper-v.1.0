@@ -38,7 +38,9 @@ export class TimeController {
   ) {}
 
   private toResponse(entity: TimeEntity | null) {
-    if (!entity) return null;
+    if (!entity) {
+      return null;
+    }
     return {
       ...entity,
       startTime: TimeService.minutesToHHMM(entity.startTime),

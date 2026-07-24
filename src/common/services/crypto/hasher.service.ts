@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import * as argon from 'argon2';
+import { hash, verify } from 'argon2';
 
 @Injectable()
 export class HasherService {
   async hash(password: string): Promise<string> {
-    return await argon.hash(password);
+    return await hash(password);
   }
 
   async verify(password: string, hash: string): Promise<boolean> {
-    return await argon.verify(hash, password);
+    return await verify(hash, password);
   }
 }
